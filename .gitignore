@@ -373,3 +373,6 @@ FodyWeavers.xsd
 /game.tlog/CL.write.1.tlog
 /game.tlog/CL.read.1.tlog
 /game.tlog/CL.command.1.tlog
+/html
+/latex
+/doc
