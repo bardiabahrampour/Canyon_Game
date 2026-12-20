@@ -11,6 +11,7 @@
 #include "Common.h"
 #include "GUI.h"
 #include "Graphics.h"
+#include "Resource.h"
 #include "raywin.h"
 
 #define WINNAME "Canyon"
@@ -66,6 +67,7 @@ class Framework {
     GUI gui;
     Tilemap tile;
     Graphics grph;
+    ResourceManager resmgr;
     int speed = 0;
     double camx = 0, camy = 0;
     bool game_is_running = true;

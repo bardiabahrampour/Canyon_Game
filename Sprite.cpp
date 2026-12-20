@@ -1,46 +1,64 @@
+
 #include "Sprite.h"
+#include <stdexcept>
 
 Sprite::Sprite(Texture2D t, int x, int y, Color ti, int res)
-    : texture { 0 }
-    , posX { 0 }
-    , posY { 0 }
-    , tint { 0 }
+    : tint(ti)
+    , posX(static_cast<float>(x))
+    , posY(static_cast<float>(y))
+    , texture(t)
 {
-    this->texture = t;
-    this->posX = x;
-    this->posY = y;
-    this->tint = ti;
 }
 
 Sprite::Sprite(const char* str, int x, int y, Color ti, int res)
+    : tint(ti)
+    , posX(static_cast<float>(x))
+    , posY(static_cast<float>(y))
+    , texture {}
 {
+    if (str == nullptr)
+        throw std::invalid_argument("Sprite path is null");
+
     Image tmp_img = LoadImage(str);
-    if (tmp_img.data == nullptr) {
-        throw "didn't load image for sprite";
-    }
-    Texture2D tmp_txt = LoadTextureFromImage(tmp_img);
+
+    if (tmp_img.data == nullptr)
+        throw std::runtime_error("Failed to load sprite image");
+
+    texture = LoadTextureFromImage(tmp_img);
+
     UnloadImage(tmp_img);
-    this->texture = tmp_txt;
-    this->posX = x;
-    this->posY = y;
-    this->tint = ti;
+
+    if (texture.id == 0)
+        throw std::runtime_error("Failed to create sprite texture");
 }
 
-Texture2D* Sprite::getTexture() { return &texture; }
+Texture2D* Sprite::getTexture()
+{
+    return &texture;
+}
+
+float Sprite::getPosx()
+{
+    return posX;
+}
+
+float Sprite::getPosy()
+{
+    return posY;
+}
 
 void Sprite::setPos(float x, float y)
 {
-    this->posX = x;
-    this->posY = y;
+    posX = x;
+    posY = y;
 }
+
 void Sprite::setPos(Vector2 p_pos)
 {
-    this->posX = p_pos.x;
-    this->posY = p_pos.y;
+    setPos(p_pos.x, p_pos.y);
 }
 
-void Sprite::setTexture(Texture2D text) { this->texture = text; }
-
-float Sprite::getPosx() { return posX; }
-
-float Sprite::getPosy() { return posY; }
+void Sprite::setTexture(Texture2D text)
+{
+    texture = text;
+}

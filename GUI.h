@@ -1,7 +1,10 @@
+
 #pragma once
 
 #include "Sprite.h"
 #include <stdexcept>
+#include <string>
+#include <unordered_map>
 
 class GUIException : public std::runtime_error {
 public:
@@ -15,36 +18,49 @@ enum class GUIState {
     MAIN_MENU,
     IN_GAME,
     PAUSE_MENU,
-    NONE,
+    NONE
 };
 
 enum class GUITextStyle {
     Title,
     Heading,
     SmallHeading,
-    Info,
+    Info
 };
 
-/*
-    Gui System:
-    vry ugly right now
-    but the whole idea is to
-    have an internal buffer you can access
-    by calling functions and in the update
-    fucntion it just equals it to the 
-    master(Graphics) gui buffer
-*/
 class GUI {
+private:
+    struct CachedText {
+        Texture2D texture {};
+        Vector2 size {};
+    };
+
     GUIState gui_state = GUIState::NONE;
     GUIState prev_state = gui_state;
+
     Sprite Background;
     SpriteBuffer buff;
+
+    Font default_font {};
+
+    std::unordered_map<std::string, CachedText> text_cache;
+
     void Render(Sprite& spr);
 
 public:
+    GUI() = default;
+    ~GUI();
+
+    GUI(const GUI&) = delete;
+    GUI& operator=(const GUI&) = delete;
+
     void Init();
     void Update(SpriteBuffer& gui_buff);
+
     void MainMenu();
     void InGame();
-    void Text(std::string text, GUITextStyle text_style);
+
+    void Text(const std::string& text, GUITextStyle text_style);
+
+    void ClearCache();
 };

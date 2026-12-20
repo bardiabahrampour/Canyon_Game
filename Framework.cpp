@@ -23,9 +23,10 @@
 
 void Framework::init()
 {
+    this->resmgr.Init("resource.ini");
     this->grph.Init(GetScreenWidth(), GetScreenHeight());
     this->tile.set(50, 30);
-   // this->gui.Init();
+    this->gui.Init();
     while (!WindowShouldClose() && game_is_running) {
         this->update();
     }
@@ -61,12 +62,14 @@ void Framework::update()
     this->grph.Update(sprite_buffer, gui_buffer);
 }
 
+//terrible quick-dirty fix
 void Framework::GameLoop()
 {
     if (playing) {
+        this->gui.Text("PRE-ALPHA Wayfearer",GUITextStyle::Heading);
         this->CameraInput();
     } else {
-        this->gui.Text("paused", GUITextStyle::Heading);
+        this->gui.Text("Paused", GUITextStyle::Heading);
     }
 }
 
